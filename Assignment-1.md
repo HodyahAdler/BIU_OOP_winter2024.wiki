@@ -110,6 +110,6 @@ It's not allowed to import any JAVA class.
 
 Submit through the [Submission System](http://submit.cs.biu.ac.il). 
 
-Please follow the general [[Submission Instructions]] for the course.
+Please follow the general [[Submission-Instructions]] for the course.
 
 Make sure your code follows the [[CodingStyle]].
