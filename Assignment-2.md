@@ -77,6 +77,9 @@ public class Line {
 
    // Returns true if the lines intersect, false otherwise
    public boolean isIntersecting(Line other) { }
+
+   // Returns true if the lines intersect, false otherwise
+   public boolean isIntersecting(Line other1, Line other2) { }
   
    // Returns the intersection point if the lines intersect,
    // and null otherwise.
@@ -201,7 +204,7 @@ Your goal is to use the GUI class to generate random pictures like the following
 
 In this image, we have 10 lines, drawn in black. The middle point in each line is indicated in blue,
 while the intersection points between the lines are indicated in red (the points are filled circles
-with a radius of 3).
+with a radius of 3), and the parts of the line that create the triangles between the intersection point drawn in green.
 
 Modify the example code above to generate pictures such as this one.
 
