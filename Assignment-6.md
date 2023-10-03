@@ -279,13 +279,13 @@ public interface LevelInformation {
 Create 4 classes implementing the LevelInformation interface. The classes should correspond
 to the following layouts (notice also the level names displayed at the top):
 
-![Level 1](https://github.com/HodyahAdler/-BIUoop2022summer/blob/main/ass6/level1.png)
+![Level 1](https://github.com/HodyahAdler/BIU_OOP_winter2024/blob/main/ass6/level1.png)
 
-![Level 2](https://github.com/HodyahAdler/-BIUoop2022summer/blob/main/ass6/level2.png)
+![Level 2](https://github.com/HodyahAdler/BIU_OOP_winter2024/blob/main/ass6/level2.png)
 
-![Level 3](https://github.com/HodyahAdler/-BIUoop2022summer/blob/main/ass6/level3.png)
+![Level 3](https://github.com/HodyahAdler/BIU_OOP_winter2024/blob/main/ass6/level3.png)
 
-![Level 4](https://github.com/HodyahAdler/-BIUoop2022summer/blob/main/ass6/level4.png)
+![Level 4](https://github.com/HodyahAdler/BIU_OOP_winter2024/blob/main/ass6/level4.png)
 
 Note that in the first layout ("Direct Hit") we expect the ball to fly directly to the single block and destroy it.
 
@@ -432,7 +432,7 @@ java Ass6Game 1 3 2 1 9 1 bla 3 4 3
 ```
 will run a game with the levels 1, 3, 2, 1, 1, 3, 4, 3.
 
-Your game should behave similarly to the following example: [ass6example.jar](https://github.com/HodyahAdler/-BIUoop2022summer/blob/main/ass6/ass6example.jar). 
+Your game should behave similarly to the following example: [ass6example.jar](https://github.com/HodyahAdler/BIU_OOP_winter2024/blob/main/ass6/ass6example.jar). 
 In order to run the example, download it to your computer, and then type (at the console) `java -jar ass6example.jar`.
 
 The countdown before each turn should start from 3 and last for 2 seconds.
@@ -445,7 +445,7 @@ do so!
 
 ## What to submit
 
-As always, we provide you with a [build.xml](https://github.com/HodyahAdler/-BIUoop2022summer/blob/main/ass6/build.xml) file.
+As always, we provide you with a [build.xml](https://github.com/HodyahAdler/BIU_OOP_winter2024/blob/main/ass6/build.xml) file.
 
 You need to submit a file called `ass6.zip` containing all the classes and interfaces described above, along with the `build.xml`. 
 
