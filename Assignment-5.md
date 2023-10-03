@@ -11,7 +11,8 @@ We will continue where we left of on [Assignment 3](Assignment-3), so please re-
 
 We will be adding the following capabilities:
 
-* Removing blocks when they are hit.
+* Removing blocks when they are hit by a ball in a different color.
+* change the ball color when he hit on block to this block color.
 * "Killing" the player when all the balls fall of the screen.
 * Keeping score.
 * a few additional features.
@@ -46,6 +47,7 @@ the command `ant compile` will compile the entire project.
 ## Part 1 -- Removing Blocks
 
 An essnetial part of the game is to remove blocks that are hit by the ball.
+In this game, the block will be removed just if the ball that hit him is on a different color than his color. the ball color will change to the color of the hit block. for example, if blue block is hit by a green ball, the block will be removed and the ball color change to blue. now if the ball hits a blue block, he continues to move.
 
 We will begin with the `Game` class from assignment 3:
 
@@ -73,12 +75,14 @@ In order to remove a Block `b` from the game, the following things need to happe
 * `b` should be removed from the `GameEnvironment`.
 
 Add the methods `removeCollidable(Collidable c)` and `removeSprite(Sprite s)` to the `Game` class,
-and the method `public removeFromGame(Game game)` to the Block class.
+and the method `public ballColorMatch(Ball ball)` and `public removeFromGame(Game game)` to the Block class.
 
-We should now be able to remove a Block `b` from a Game `g` by calling `b.removeFromGame(g)`.
+We should now be able to know if the block `b` needs to be removed after he hits by calling `b.ballColorMatch(ball). 
+We also should be able to remove a Block `b` from a Game `g` by calling `b.removeFromGame(g)`.
 
-But who will call this method? The method needs to be be called when a ball hits a block, so a good candidate is to call
-the `removeFromGame(g)` from within the `hit(...)` method of `Block`. However, notice that we need to supply the remove method
+But who will call the `removeFromGame` method? The method needs to be called when a ball hits a block, and the `ballColorMatch` method returns false. 
+So a good candidate is to call the `removeFromGame(g)` from within the `hit(...)` method of `Block`, after we check that the color does not match. 
+However, notice that we need to supply the remove method
 with a `Game` parameter -- which we do not have access to inside the `hit` method. While we could add Game as a member of Block,
 this performs a tight couplign between the `Block` and the `Game` classes, and it is also not very flexible.
 
@@ -127,7 +131,9 @@ public class Block implements Collidable, Sprite, HitNotifier {
    // Collidable interface accordingly.
    Velocity hit(Ball hitter, Point collisionPoint, Velocity currentVelocity) {
       // ... as before.
-      this.notifyHit(hitter);
+      if (!ballColorMatch(hitter){
+          this.notifyHit(hitter);
+      }
    }
 
 }
@@ -145,6 +151,7 @@ we chose to perform the iteration on a copy of the list instead.
 (You probably want to do the same when iterating over the elements of the
 SpriteCollection and GameEnvironment classes)
 ```
+Now, we also need to change the ball color after every hit. edit your code to update it. 
 
 ### Simple test
 In order to see if our listener is working, lets implement a simple HitListener that prints a message to the screen whenever a block is hit. (not need submit)
@@ -284,7 +291,7 @@ Displaying a score is achieved by creating a sprite called `ScoreIndicator` whic
 
 Notice how value of the scores counter is updated by the ScoreTrackingListener and displayed by the ScoreIndicator, and that the ScoreIndicator doesn't even know that the ScoreTrackingListener exists, and vice versa.
 
-Run a game and verify that the score is being displayed and updated as blocks are being hit and removed.
+Run a game and verify that the score is being displayed and updated as blocks are being hit and removed when needed and that the ball color changes. Check that the ball ignores every block that is on his color.
 
 
 ## What to submit
@@ -327,7 +334,7 @@ Please follow the general [Submission Instructions](Submission-Instructions) for
 
 ## Clarifications
 These clarifications are for this exercise and all future exercises in Java:
-* When the paddle hits the edges of the screen, it shouldn't disappear.
+* When the paddle hits the edges, it should continue the movement to the other side of the screen in a circular motion.
 * Using graphic packages like java.awt.Graphics is not allowed.
 * Using `instanceof`, `isInstance​(Class, obj)` and `getClass()`  is not allowed.
 * The scale of the gui window should be 600X800.
