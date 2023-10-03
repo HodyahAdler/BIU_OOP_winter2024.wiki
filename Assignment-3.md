@@ -439,7 +439,7 @@ Create a class file called `Ass3Game` with a main method that does the following
   Also, ignore the numbers and `X` in the blocks. 
 * You should have tall or wide blocks at the borders of the screen so that the ball never travels outside of the screen.
 
-![ass3game](https://github.com/HodyahAdler/-BIUoop2022summer/blob/main/ass3/arkanoid-ass3.png)
+![ass3game](https://github.com/HodyahAdler/BIU_OOP_winter2024/blob/main/ass3/arkanoid-ass3.png)
 
 ## What to submit:
 
