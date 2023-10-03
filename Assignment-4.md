@@ -17,9 +17,9 @@ We supply this [build.xml](https://github.com/HodyahAdler/-BIUoop2022summer/blob
 
 Our goal is to represent logical expressions such as:
 
-`~((T & (x | y))^x)`
+`(~((T & (x | y))^x)) & ;(?(x))`
 
-Where `T` is a value of "True", the `~`,`|`,`&`,`^`, symbols denotes the "not","or","and" and "xor" operators respectively,  and `x` and `y` are variables.
+Where `T` is a value of "True", the `~`,`|`,`&`,`^`, symbols denotes the "not","or","and" and "xor" operators respectively,  and `x` and `y` are variables. `;`, `?` symbols new operators called "pos" and "neg" respectively.
 
 Note that this somewhat complicated expression is composed of atomic expressions which are either binary or unary, arranged in a tree structure. The expression itself is the root of the tree.
 
@@ -27,6 +27,8 @@ The unary expressions are:
 
 * `Var("x")` indicating that `x` is a variable.
 * `Not(x)` indicating the negation of the value of x.
+* `Pos(x)` Indicating that the expression will return true no matter what the value of X is
+* `Neg(x)` Indicating that the expression will return false no matter what the value of X is
 
 The binary expressions are:
 
@@ -42,16 +44,21 @@ Assuming we represent each of the atomic expressions as a Class of the same name
 in java using:
 
 ```java
-Expression e = new Not(
-                  new Xor(
-                     new And(
-                        new Val(true),
-                        new Or(
-                           new Var("x"),
-                           new Var("y")
-                        )
-                     ),
-                     new Var("x")
+Expression e = new And(
+                  new Not(
+                     new Xor(
+                        new And(
+                           new Val(true),
+                           new Or(
+                              new Var("x"),
+                              new Var("y")
+                           )
+                        ),
+                        new Var("x")
+                     )
+                  ), 
+                  new Pos(
+                     new Neg(x)
                   )
                );
 ```
@@ -151,7 +158,7 @@ public interface Expression {
 
 You should write following classes, each of them corresponding to an atomic expression, and each of them should implement the Expression interface.
 * `Val`, `Var` -- representing truth values and variables.
-* Unary expressions: `Not`.
+* Unary expressions: `Not`, `Pos`, `Neg`.
 * Binary expressions: `And`, `Or`, `Xor`, `Nand`, `Nor`, `Xnor`.
 
 The string representations are as follows:
@@ -162,6 +169,8 @@ The string representations are as follows:
 * Nor(x,y) = (x V y)
 * Xnor(x,y) = (x # y)
 * Not(x) = ~(x)
+* Pos(x) = ;(x)
+* Neg(x) = ?(x)
 
 
 **You have to use the exact same symbols, since the assignment will be checked with an automatic test as well.**
@@ -186,7 +195,7 @@ You can add whatever non-public methods you want to the class hierarchy in order
 
 ### How to approach this
 
-You need to implement many classes. One way to approach this would be to start with only a subset of the classes, for example only `Var`, `Val`, `And`, `Or` and `Not`. Once these are working, see if you can move some of the shared code to the base classes `UnaryExpression`, `BinaryExpression` and `BaseExpression`.
+You need to implement many classes. One way to approach this would be to start with only a subset of the classes, for example only `Var`, `Val`, `And`, `Or`, `Pos`, `Neg` and `Not`. Once these are working, see if you can move some of the shared code to the base classes `UnaryExpression`, `BinaryExpression` and `BaseExpression`.
 Then, go ahead and implement the rest of the expression classes.
 
 ### Test your code
@@ -230,10 +239,10 @@ Logical expression can be quite messy and contain many "redundant" parts.
 For example:
 
 ```java
-Expression e = new Xor(new And(new Var("x"), new Val(false)), new Or(new Var("y"), new Val(false)));
+Expression e = new Xor(new And(new Var("x"), new Val(false)), new Or(new Pos(new Var("y")), new Val(false)));
 System.out.println(e);
 // the result is:
-// ((x & F) ^ (y | F))
+// ((x & F) ^ (;(y) | F))
 ```
 
 This is correct, but can be really hard to read. We need to "simplify" the expression to make it
@@ -283,6 +292,9 @@ You need to support the following simplifications:
 * x V 0 = ~(x)
 * x V x = ~(x)
 * x # x = 1
+* ;x = 1
+* ?x = 0
+
 
 * an expression without variables evaluates to its result. `((T & T) | F) ^ T => F`.
 
@@ -293,7 +305,7 @@ These should be recursive, so that, for example: `And((Xnor(x, x),y)) => y`.
 ## What to submit:
 
 Your code should include at least the following classes, interfaces and abstract classes:
-`Val`, `Var`, `And`, `Or`, `Xor`, `Nand`, `Nor`, `Xnor`, `Not`.
+`Val`, `Var`, `And`, `Or`, `Xor`, `Nand`, `Nor`, `Xnor`, `Not`, `Neg`, `Pos`.
 `Expression`, `BaseExpression`, `BinaryExpression`, `UnaryExpression`.
 
 You should also include a class called `ExpressionsTest` including a `main` method that
@@ -312,7 +324,7 @@ Each printing should be performed on its own line, do not add extra text, and do
 **String representation rules**
 * Truth values are a single capital letter: `T`, `F`
 * Spaces and parenthesis in the binary expressions &, |, ^, A, V, #: `(x & y)`, `(x | y)`, `(x ^ y)`, `(x A y)`, `(x V y)`, `(x # y)`
-* Parenthesis (but no spaces) in ~: `~(x)` (and have double parenthesis if they come from the inner expression)
+* Parenthesis (but no spaces) in ~: `~(x)`, `?(x)`, `;(x) (and have double parenthesis if they come from the inner expression)
 
 ## Notes
 
