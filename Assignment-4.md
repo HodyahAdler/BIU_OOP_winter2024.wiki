@@ -27,9 +27,8 @@ The unary expressions are:
 
 * `Var("x")` indicating that `x` is a variable.
 * `Not(x)` indicating the negation of the value of x.
-* `Pos(x)` Indicating that the expression will return true no matter what the value of X is
-* `Neg(x)` Indicating that the expression will return false no matter what the value of X is
-
+* `Pos(x)` Indicating that the expression will return true no matter what the value of x.
+* `Neg(x)` Indicating that the expression will return false no matter what the value of x.
 The binary expressions are:
 
 * `Or(x,y)` indicating the "or" of `x, y`.
