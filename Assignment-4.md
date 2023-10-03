@@ -57,7 +57,9 @@ Expression e = new And(
                      )
                   ), 
                   new Pos(
-                     new Neg(x)
+                     new Neg(
+                        new Var("z")
+                     )
                   )
                );
 ```
