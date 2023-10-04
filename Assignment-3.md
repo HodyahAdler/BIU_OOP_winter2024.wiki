@@ -390,6 +390,7 @@ public class Paddle implements Sprite, Collidable {
 ```
 
 How does the Paddle move? its `timePassed` method should check if the "left" or "right" keys are pressed, and if so move it accordingly.
+The paddle moves in a circular fashion, so that when it reaches the edge of the screen it moves to the other side. 
 
 ### Reading key presses
 In order to read the key presses, you can use the `KeyboardSensor` interface from the biuoop class.
