@@ -406,7 +406,7 @@ Notice that the number of balls is not fixed -- use an array to store the balls.
 ### Task 3.4: Multiple Frames
 
 Now we want to create two frames -- one of them is a grey rectangle from (50,50) to (500,500), and the other is
-a yellow rectangle from (450,450) to (600,600).  We want the first half of the balls to bounce inside the first frame, and the second half of the balls to bounce inside the second frame.
+a yellow rectangle from (450,450) to (600,600).  We want the first half of the balls to bounce inside the first frame, and the second half of the balls to bounce inside the part outside the frames.
 
 Your program should be called `MultipleFramesBouncingBallsAnimation`.
 As before, this program is invoked from the commandline, and each argument is a size of a Ball:
@@ -416,7 +416,7 @@ As before, this program is invoked from the commandline, and each argument is a 
 
   
   Your window should look something like this:
-  ![multipleFrame](https://github.com/HodyahAdler/BIU_OOP_winter2024/blob/main/ass2/MultipleFramesBouncingBall.png)
+  ![multipleFrame](https://github.com/HodyahAdler/BIU_OOP_winter2024/blob/main/ass2/MultipleFramesBouncingBalln.png)
 
 
 (As before, the number of balls is not fixed, but you can assume an even number of balls. We note that it is a much better practice to somehow handle also the case of a non-even number of balls.)
