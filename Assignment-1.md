@@ -112,4 +112,4 @@ Submit through the [Submission System](http://submit.cs.biu.ac.il).
 
 Please follow the general [[Submission Instructions]] for the course.
 
-Make sure your code follows the [[CodingStyle]].
+Make sure your code follows the [[CodingStyle]]. The Coding Style test is automatic and binary, and failure to comply with it reduces 10 points. So pay attention!
