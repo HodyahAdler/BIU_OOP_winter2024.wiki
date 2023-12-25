@@ -103,15 +103,15 @@ For this part, you need to submit the code for the `Point` and `Line` classes (a
 
 Note that no `run` target in the `build.xml` correspond to this task.
 
-### special case and importent issues
+### Edge cases & more
 
 * If there are infinite intersection points (including cases of inclusion):
    'intersectionWith' function will return null
    'isIntersecting' function will return true
 
-* Lines are defined as equal if in reality they would be exactly the same line - that is, even if the end of one is equal to the beginning of the other and vice versa.
+* Lines are defined as equal if they are the same visually - that is, even if the starting point of one line is the end of another line & vice versa, they are considered equal.
 
-* As you learned in the introduction to computer science, the numbers on the computer are limited in number of bits, so they are not completely accurate. Therefore, it is common to compare double using a threshold. you can read more about it in google. 
+* As you learned in Introduction To Computer Science, computers representation of number are finite, and thus not completely accurate. Therefore, it is common to compare doubles using a threshold. You can read more about it in google. 
 
 ## Part 2: GUI and Abstract Art
 
