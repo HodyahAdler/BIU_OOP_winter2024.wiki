@@ -396,7 +396,8 @@ public class Paddle implements Sprite, Collidable {
 ```
 
 How does the Paddle move? its `timePassed` method should check if the "left" or "right" keys are pressed, and if so move it accordingly.
-The paddle moves in a circular fashion, so that when it reaches the edge of the screen it moves to the other side.
+
+The paddle moves in a **circular fashion**, so that when it reaches the edge of the screen it moves to the other side.
 
 ### Reading key presses
 
@@ -459,6 +460,7 @@ On the other hand, don't submit classes unrelated to this assignment such as `Mu
 
 ## Several End Notes
 
+-   Remember, the paddle moves in a circular fashion, so that when it reaches the edge of the screen it moves to the other side. 
 -   All the interfaces, classes, methods need to be implemented without changing the name or the signature of the method.
 -   You are allowed to add fields, methods, classes, interfaces to your project.
 -   You are allowed to use all the packages of the standard Java library except the `java.awt.geom.Line2D` class.
