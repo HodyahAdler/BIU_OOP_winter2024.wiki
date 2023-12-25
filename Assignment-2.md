@@ -424,8 +424,7 @@ As before, this program is invoked from the commandline, and each argument is a 
 ###  Special cases and notes
 * Bullets in the yellow frame cannot collide with bullets in the gray frame - the yellow frame will simply hide them.
 * Think about how to deal with points that are not in the normal range - any reasonable reasonable behavior will be accepted.
-* like in part 2, you need use threshold if you have a situation similar to what was described before.
-
+* Similarly to part 2, you must use a threshold to compare doubles in the relevant cases. 
 
 ## A note on checkstyle
 
