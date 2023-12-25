@@ -224,10 +224,10 @@ For this task, you should include all the relevant classes. The `run2` target in
 In the final submission, you should have 10 lines and the screen size will be the same as the size defined in the task.
 
 ### Notes & Edge cases
-* An intersection point at the end points of a line are still considered intersection points
-* Some of the methods refer to int and some to double. This happens because conceptually, the points are infinite. In reality, we are limited by the accuracy of our screen. Think about how to deal with it. Do not change the signatures of the methods.
-* Conceptually, numbers are infinite. In practice, the numbers on the computer are limited, even double. This creates a situation where you won't detect a collision because one value came out to you as 4.9999... and the other 5. The accepted solution for such situations is a threshold. You can read more about it on Google.
-* Your code must draw **10 lines**
+* All notes regarding the previous section still hold. 
+* Remember To use a threshold to compare doubles, your solution should treat 4.9999999 & 5 as equals. 
+* An intersection point at the end points of a line are still considered intersection points.
+* Your code must draw **10 lines**.
 
 ## Part 3: Animation and Bouncing Balls
 
