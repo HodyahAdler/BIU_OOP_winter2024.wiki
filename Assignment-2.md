@@ -7,10 +7,10 @@ First, please read about working with multiple classes: [[MultFiles]]. (You can 
 We supply this [build.xml](https://github.com/HodyahAdler/BIU_OOP_winter2024/blob/main/ass2/build.xml) for the assignment.
 Recommendation: read the entire assignment before you start writing it.
 
-## important note befor you start
-In this course, your plan should simply just work. Just like real programmers, you need to think about the special cases that can happen in reality - the rule is that nothing should cause your program to crash. Think about how you deal with cases like this on your own.
+## Important Note
+In this course, your plan should simply just work. Just like real programmers, you need to think about the special cases that can happen in reality - **nothing should cause your program to crash**. Think about how you deal with cases like this on your own.
 
-Open your mind - in this assignment (and other to come), we provide you with some classes and methods which are **obligatory** in your implementation; but it is very likely that you need to implement other classes and methods to make the job right. Good design is a key to your success in the course assignments.
+Open your mind - in this assignment (and the following assignments), we provide you with some classes and methods which are **obligatory** in your implementation; but it is very likely that you need to implement other classes and methods to complete the assignment. Good design is key to your success in these assignments.
 
 Signatures of methods must not be changed! 
 
