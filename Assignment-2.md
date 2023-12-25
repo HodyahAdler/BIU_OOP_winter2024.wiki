@@ -103,7 +103,7 @@ For this part, you need to submit the code for the `Point` and `Line` classes (a
 
 Note that no `run` target in the `build.xml` correspond to this task.
 
-### Edge cases & more
+### Notes & Edge cases
 
 * If there are infinite intersection points (including cases of inclusion):
    'intersectionWith' function will return null
@@ -223,13 +223,11 @@ For this task, you should include all the relevant classes. The `run2` target in
 (all tasks, including this one, will be submitted in the same zip file)
 In the final submission, you should have 10 lines and the screen size will be the same as the size defined in the task.
 
-### Special cases and notes
-* In the case of straight lines with infinite intersection points (including cases of inclusion)return null must in 'intersectionWith' method and true in 'isIntersecting' method
-* An intersection point at the end points of a line are considered intersection points
-* The order of the points does not matter, i.e. straight lines are the same even if the end point of one is the start point of the other and vice versa
+### Notes & Edge cases
+* An intersection point at the end points of a line are still considered intersection points
 * Some of the methods refer to int and some to double. This happens because conceptually, the points are infinite. In reality, we are limited by the accuracy of our screen. Think about how to deal with it. Do not change the signatures of the methods.
 * Conceptually, numbers are infinite. In practice, the numbers on the computer are limited, even double. This creates a situation where you won't detect a collision because one value came out to you as 4.9999... and the other 5. The accepted solution for such situations is a threshold. You can read more about it on Google.
-* in your submit code, you need draw 10 line
+* Your code must draw **10 lines**
 
 ## Part 3: Animation and Bouncing Balls
 
