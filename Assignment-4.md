@@ -11,6 +11,29 @@ sharing common code.
 
 We supply this [build.xml](https://github.com/HodyahAdler/BIU_OOP_winter2024/blob/main/ass4/build.xml) for the assignment.
 
+## Part 0: Code Organization Into Packages
+
+In this assignment, your project probably will be with a non-trivial number of classes. we want to organize them into **packages**. Java packages provide a mechanism of grouping related pieces of code together, and separating less-related ones.
+
+You can learn more about the Java packaging mechanism [here](http://docs.oracle.com/javase/tutorial/java/package/index.html).
+You should also take a look at [our guide for organizing your code with packages](https://github.com/HodyahAdler/BIU_OOP_winter2024/blob/main/ass5/Organizing-your-code-with-packages.md.txt) for understanding what should be the full structure of your project.
+
+
+When using packages the use of `*.java` in the compilation command is no longer enough. To avoid listing all the java files manually, the compiler provides a way to get the list of files it needs to compile from a file.
+Combining this together with a handy **linux `find` command**, creates a way of compiling all files, ignoring the internal structure of our source folder. Here is an example of how the combination of these commands will look:
+
+```sh
+# write into sources.txt, the path to all java files inside src folder and any sub folder it may contain
+find src -name "*.java" > sources.txt
+# compile all files that are listed in sources.txt file
+javac @sources.txt
+```
+
+This solution is suitable for linux.
+But even if you're developing on Windows, don't be worry;
+the `build.xml` we provide you for this assignment will know how to handle compilation and execution even if you use packages and
+the command `ant compile` will compile the entire project.
+
 ## Part 1 -- Logical Expressions
 
 ### Introduction:
