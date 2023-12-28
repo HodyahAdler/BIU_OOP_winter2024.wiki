@@ -1,5 +1,4 @@
-
-Due date: 22.5.2022 23:59
+<!-- @format -->
 
 # Block Removal, Lives and Scores
 
@@ -11,17 +10,17 @@ We will continue where we left of on [Assignment 3](Assignment-3), so please re-
 
 We will be adding the following capabilities:
 
-* Removing blocks when they are hit by a ball in a different color.
-* change the ball color when he hit on block to this block color.
-* "Killing" the player when all the balls fall of the screen.
-* Keeping score.
-* a few additional features.
+-   Removing blocks that are hit by a ball of different color.
+-   When the ball hits a block it changes it's color to the blocks color.
+-   When all the balls fall of the screen the player loses.
+-   Keeping track of the player's score.
+-   A few more small features.
 
-In terms of object-oriented techniques, the main new technique we will be using is the `Listener` pattern (also called `Observer`).  You can also use inheritance if you find use for it.
+In terms of object-oriented techniques, the main new technique we will be using is the `Listener` pattern (also called `Observer`). You can also use inheritance if you find use for it.
 
 ## Part 0: Code Organization Into Packages
 
-By this point, your project probably has a non-trivial number of classes.  You may want to organize them into **packages**.  Java packages provide a mechanism of grouping related pieces of code together, and separating less-related ones. 
+By this point, your project probably has a non-trivial number of classes. You may want to organize them into **packages**. Java packages provide a mechanism of grouping related pieces of code together, and separating less-related ones.
 For example, in your project you could have separate packages for classes that are related to the geometry primitives (Point, Circle, Rectangle), the collision detection part, the different sprites, and so on.
 
 You can learn more about the Java packaging mechanism [here](http://docs.oracle.com/javase/tutorial/java/package/index.html).
@@ -29,7 +28,7 @@ You should also take a look at [our guide for organizing your code with packages
 
 Note that you are not required to use packages, but are strongly encouraged to. Packages are an important tool in organizing your code, and its a good idea to understand them and practice their use.
 
-When using packages the use of `*.java` in the compilation command is no longer enough. To avoid listing all the java files manually, the compiler provides a way to get the list of files it needs to compile from a file. 
+When using packages the use of `*.java` in the compilation command is no longer enough. To avoid listing all the java files manually, the compiler provides a way to get the list of files it needs to compile from a file.
 Combining this together with a handy **linux `find` command**, creates a way of compiling all files, ignoring the internal structure of our source folder. Here is an example of how the combination of these commands will look:
 
 ```sh
@@ -41,7 +40,7 @@ javac @sources.txt
 
 This solution is suitable for linux.
 But even if you're developing on Windows, don't be worry;
-the `build.xml` we provide you for this assignment will know how to handle compilation and execution even if you use packages and 
+the `build.xml` we provide you for this assignment will know how to handle compilation and execution even if you use packages and
 the command `ant compile` will compile the entire project.
 
 ## Part 1 -- Removing Blocks
@@ -71,17 +70,18 @@ public class Game {
 Currently, the method `initialize()` creates the board game (and populates the `SpriteCollection` and the `GameEnvironment`), and the `run()` method contains a loop that makes a Ball (or several Balls) bounce around the screen.
 
 In order to remove a Block `b` from the game, the following things need to happen:
-* `b` should be removed from the `SpriteCollection`.
-* `b` should be removed from the `GameEnvironment`.
+
+-   `b` should be removed from the `SpriteCollection`.
+-   `b` should be removed from the `GameEnvironment`.
 
 Add the methods `removeCollidable(Collidable c)` and `removeSprite(Sprite s)` to the `Game` class,
 and the method `public ballColorMatch(Ball ball)` and `public removeFromGame(Game game)` to the Block class.
 
 We should now be able to know if the block `b` needs to be removed after he hits by calling `b.ballColorMatch(ball). 
-We also should be able to remove a Block `b` from a Game `g` by calling `b.removeFromGame(g)`.
+We also should be able to remove a Block `b`from a Game`g`by calling`b.removeFromGame(g)`.
 
-But who will call the `removeFromGame` method? The method needs to be called when a ball hits a block, and the `ballColorMatch` method returns false. 
-So a good candidate is to call the `removeFromGame(g)` from within the `hit(...)` method of `Block`, after we check that the color does not match. 
+But who will call the `removeFromGame` method? The method needs to be called when a ball hits a block, and the `ballColorMatch` method returns false.
+So a good candidate is to call the `removeFromGame(g)` from within the `hit(...)` method of `Block`, after we check that the color does not match.
 However, notice that we need to supply the remove method
 with a `Game` parameter -- which we do not have access to inside the `hit` method. While we could add Game as a member of Block,
 this performs a tight couplign between the `Block` and the `Game` classes, and it is also not very flexible.
@@ -151,15 +151,17 @@ we chose to perform the iteration on a copy of the list instead.
 (You probably want to do the same when iterating over the elements of the
 SpriteCollection and GameEnvironment classes)
 ```
-Now, we also need to change the ball color after every hit. edit your code to update it. 
+
+Now, we also need to change the ball color after every hit. edit your code to update it.
 
 ### Simple test
+
 In order to see if our listener is working, lets implement a simple HitListener that prints a message to the screen whenever a block is hit. (not need submit)
 
 ```java
 public class PrintingHitListener implements HitListener {
    public void hitEvent(Block beingHit, Ball hitter) {
-      System.out.println("A Block was hit."); 
+      System.out.println("A Block was hit.");
    }
 }
 ```
@@ -210,7 +212,6 @@ Run a game, and verify that blocks are indeed being removed.
 
 Now, change the `run()` method of Game so that it will exit (`return`) when no more blocks are available. Note that once you created a GUI window, your program will not terminate until you release/close the window. When you are done with your program and want to terminate, you should call the `gui.close()` method that will clear the GUI resources and close the window.
 
-
 Run a game and verify that it works.
 
 ## Part 2 -- "Killing" the player when all the balls fall from the screen
@@ -219,17 +220,17 @@ Now that we can remove blocks, it is time to make the game more "fair" and allow
 to "die" as well. We will need to identify when a ball reaches the bottom of the screen, and remove it from the game. When all the balls reach the bottom of the screen, we need to end the game (return from the `run` method).
 
 We will again use the Listener pattern. We will create a HitListener called `BallRemover` that will be in charge of removing balls, and updating an availabe-balls counter.
-Create a special block that will sit at (or slightly below) the bottom of the screen, and will function as a "death region".  Register the BallRemover as a listener of the death-region block, so that BallRemover will be notified whenever a ball hits the death-region.
+Create a special block that will sit at (or slightly below) the bottom of the screen, and will function as a "death region". Register the BallRemover as a listener of the death-region block, so that BallRemover will be notified whenever a ball hits the death-region.
 Whenever this happens, the BallRemover will remove the ball from the game (you will need to add a `removeFromGame(Game g)` method to Ball) and update the balls counter.
 
 ### What to do
 
 Implement the strategy described above:
 
-* Implement the `BallRemover`.
-* Put a death-region block at (or below) the bottom of the screen, and make sure to register the BallRemover class as a listener of the death-region.
-* Add a `Counter` member to Game to keep track of the number of available balls.
-* Update the `run()` method of `Game` so that it will exit (`return`) when there are either no more blocks or no more balls.
+-   Implement the `BallRemover`.
+-   Put a death-region block at (or below) the bottom of the screen, and make sure to register the BallRemover class as a listener of the death-region.
+-   Add a `Counter` member to Game to keep track of the number of available balls.
+-   Update the `run()` method of `Game` so that it will exit (`return`) when there are either no more blocks or no more balls.
 
 Start a Game with 3 balls, and verify that the balls are indeed removed from the game when
 they hit the death-region at the bottom of the screen, and that the game exits when all the
@@ -293,51 +294,55 @@ Notice how value of the scores counter is updated by the ScoreTrackingListener a
 
 Run a game and verify that the score is being displayed and updated as blocks are being hit and removed when needed and that the ball color changes. Check that the ball ignores every block that is on his color.
 
-
 ## What to submit
 
 For this assignment we will use this [build.xml](https://github.com/HodyahAdler/BIU_OOP_winter2024/blob/main/ass5/build.xml).
 
 The `run` target will run the main in the `Ass5Game` class (this class corresponds to the `Ass3Game` class from assignment 3).
-`Ass5Game` should reside in the default package, namely, directly under `src`. 
+`Ass5Game` should reside in the default package, namely, directly under `src`.
 
 You need to submit a file called `ass5.zip` containing:
-* a src folder (the classes, packages and interfaces described above).
-* the build.xml file.
+
+-   a src folder (the classes, packages and interfaces described above).
+-   the build.xml file.
 
 To remind you, the structure of the zip file should be:
 
-* ass5.zip
-    * ass5
-        * build.xml
-        * src
-            * Ass5Game.java
-            * ... 
-
+-   ass5.zip
+    -   ass5
+        -   build.xml
+        -   src
+            -   Ass5Game.java
+            -   ...
 
 Once you are in the ass5 folder,the compilation command is
+
 ```
 ant complie
 ```
+
 and to run:
+
 ```
 ant run
 ```
 
 In this assignment we do not have the `ant check` command in `build.xml`.
-This is because checkstyle needs to know where your source files are. 
+This is because checkstyle needs to know where your source files are.
 In this assignment we assume you work with packages, so each of the students can have different paths to classes.
-We will, however, have a script that run checkstyle on all your source files, so as always, 
+We will, however, have a script that run checkstyle on all your source files, so as always,
 you must verify you comply to the checkstyle demands.
 
 Please follow the general [Submission Instructions](Submission-Instructions) for the course.
 
 ## Clarifications
+
 These clarifications are for this exercise and all future exercises in Java:
-* When the paddle hits the edges, it should continue the movement to the other side of the screen in a circular motion.
-* Using graphic packages like java.awt.Graphics is not allowed.
-* Using `instanceof`, `isInstance​(Class, obj)` and `getClass()`  is not allowed.
-* The scale of the gui window should be 600X800.
-* We supply declarations for methods in classes. You are allowed to add methods to a given class, even with an existing name, but with different input parameters.
-* It is allowed (and perhaps recommended) to add new classes.
-* It is not allowed to change signatures of given methods.
+
+-   When the paddle hits the edges, it should continue the movement to the other side of the screen in a circular motion.
+-   Using graphic packages like java.awt.Graphics is not allowed.
+-   Using `instanceof`, `isInstance​(Class, obj)` and `getClass()` is not allowed.
+-   The scale of the gui window should be 600X800.
+-   We supply declarations for methods in classes. You are allowed to add methods to a given class, even with an existing name, but with different input parameters.
+-   It is allowed (and perhaps recommended) to add new classes.
+-   It is not allowed to change signatures of given methods.
