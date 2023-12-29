@@ -291,7 +291,7 @@ Displaying a score is achieved by creating a sprite called `ScoreIndicator` whic
 
 Notice how value of the scores counter is updated by the ScoreTrackingListener and displayed by the ScoreIndicator, and that the ScoreIndicator doesn't even know that the ScoreTrackingListener exists, and vice versa.
 
-Run a game and verify that the score is being displayed and updated as blocks are being hit and removed when needed and that the ball color changes. Check that the ball ignores every block that is on his color.
+Run a game and verify that the score is displayed and updated correctly. Moreover, check that blocks are removed when the ball's color is different from the block's color. Finally, check that the ball changes color after contact (when the ball & block color are different) and ignores every block of the same color.
 
 ## What to submit
 
