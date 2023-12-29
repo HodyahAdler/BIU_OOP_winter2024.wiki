@@ -16,7 +16,7 @@ We will be adding the following capabilities:
 -   Keeping track of the player's score.
 -   A few more small features.
 
-In terms of object-oriented techniques, the main new technique we will be using is the `Listener` pattern (also called `Observer`). You can also use inheritance if you find use for it.
+In terms of object-oriented techniques, the main new technique we will be using is the `Listener` pattern (also called `Observer`). Any use of inheritance in your assignment is also welcome.
 
 ## Part 0: Code Organization Into Packages
 
@@ -43,9 +43,9 @@ the `build.xml` we provide you for this assignment will know how to handle compi
 the command `ant compile` will compile the entire project.
 
 ## Part 1 -- Removing Blocks
-
-An essnetial part of the game is to remove blocks that are hit by the ball.
-In this game, the block will be removed just if the ball that hit him is on a different color than his color. the ball color will change to the color of the hit block. for example, if blue block is hit by a green ball, the block will be removed and the ball color change to blue. now if the ball hits a blue block, he continues to move.
+	
+An essential part of the game is removing blocks that are hit by the ball.
+In this game, the block will only be removed if the ball that hit him has a different color than said block. After contact, the color of the block will change to the color of the block hit. For example, if a blue block is hit by a green ball, the block will be removed and the ball's color will change to blue. If the ball then hits a blue block, he will continue to move.
 
 We will begin with the `Game` class from assignment 3:
 
