@@ -151,7 +151,7 @@ we chose to perform the iteration on a copy of the list instead.
 SpriteCollection and GameEnvironment classes)
 ```
 
-Now, we also need to change the ball color after every hit. edit your code to update it.
+Additionally, we need to change the ball color after every contact.
 
 ### Simple test
 
