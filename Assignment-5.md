@@ -76,7 +76,7 @@ In order to remove a Block `b` from the game, the following things need to happe
 Add the methods `removeCollidable(Collidable c)` and `removeSprite(Sprite s)` to the `Game` class,
 and the method `public ballColorMatch(Ball ball)` and `public removeFromGame(Game game)` to the Block class.
 
-We should now be able to know if the block `b` needs to be removed after he hits by calling `b.ballColorMatch(ball). 
+We should now be able to know if the block `b` needs to be removed after he hits by calling `b.ballColorMatch(ball)`. 
 We also should be able to remove a Block `b`from a Game`g`by calling`b.removeFromGame(g)`.
 
 But who will call the `removeFromGame` method? The method needs to be called when a ball hits a block, and the `ballColorMatch` method returns false.
