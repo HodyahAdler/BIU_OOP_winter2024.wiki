@@ -1,5 +1,7 @@
 <!-- @format -->
 
+Due Date: 4.2.24
+
 # Collision Detection, Paddle and Blocks
 
 In the previous assignment, you were introduced to the biuoop classes.
