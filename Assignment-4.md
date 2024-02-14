@@ -260,7 +260,7 @@ System.out.println(e);
 // ((x & F) ^ (y | F))
 System.out.println(e.simplify());
 // the result is:
-// (y)
+// y
 
 
 ```
